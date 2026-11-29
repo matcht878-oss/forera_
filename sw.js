@@ -1,5 +1,5 @@
-const CACHE = "forera-v19";
-const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./favicon.ico", "./forera-logo.png", "./forera-logo-t.png", "./eshraq-logo.png", "./masoud-logo.png", "./khalat-logo.png", "./aseel-logo.png", "./eweida-logo.png", "./awlad-logo.png", "./bilal-logo.png", "./kefak-logo.png", "./zaeem-logo.png", "./sundus-logo.png", "./dimashqi-logo.png",
+const CACHE = "forera-v26";
+const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./favicon.ico", "./forera-logo.png", "./forera-logo-t.png", "./forera-banner.png", "./eshraq-logo.png", "./zaeem-logo.png", "./sundus-logo.png", "./dimashqi-logo.png",
   "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
