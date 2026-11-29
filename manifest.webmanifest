@@ -118,7 +118,7 @@
     {
       "name": "مشوار",
       "short_name": "مشوار",
-      "description": "موتوسيكل سريع لأي مكان",
+      "description": "توكتوك أو موتوسيكل",
       "url": "./index.html?s=ride&source=shortcut",
       "icons": [
         {
