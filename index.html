@@ -77,7 +77,7 @@ background:linear-gradient(90deg,transparent 49%,#c9d3ee 49% 51%,transparent 51%
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 .secg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px}
 .secb.big{position:relative;flex-direction:column;justify-content:center;gap:6px;border-radius:18px;padding:16px 8px;font-size:18px;font-weight:800;text-align:center;border:1.5px solid var(--line)}
-.secb.big i{font-size:34px}.secb.big em{position:absolute;top:8px;left:8px;font-style:normal;background:var(--yellow);color:#1a1a1a;border-radius:999px;font-size:14px;min-width:24px;padding:0 8px;line-height:24px}
+.secb.big i{font-size:34px}.secb.big.all{grid-column:1/-1;flex-direction:row;gap:10px;padding:14px 12px;border-color:var(--gold)!important}.secb.big.all i{font-size:30px}.secb.big em{position:absolute;top:8px;left:8px;font-style:normal;background:var(--yellow);color:#1a1a1a;border-radius:999px;font-size:14px;min-width:24px;padding:0 8px;line-height:24px}
 .pkl{padding:0;overflow:hidden}.pkl .pk:first-child{border-top:0}
 .rhead img,.rlogo>img{object-fit:cover}.shthumb{width:84px;height:84px;border-radius:50%}
 .inst{display:flex;align-items:center;gap:10px;padding:12px 40px 12px 12px;margin:0 0 12px;position:relative;border:1.5px solid var(--yellow)}
@@ -310,7 +310,7 @@ var MENUS={"warta":[{"t":"ورطة تشيكن","i":[["وسابي تشيكن – 
 var pkSec=0;
 function pickQty(n){var it=draft.items.find(function(x){return x.n===n});return it?(parseInt(it.q,10)||1):0}
 function pickRow(x){var n=x[0],q=pickQty(n);return'<div class="pk'+(q?' on':'')+'" data-pn="'+esc(n)+'"><span class="nm">'+esc(n)+'<small class="pr">'+x[1]+' ج</small></span><span class="ctl"><button type="button" class="minus" data-pick="'+esc(n)+'" data-dl="-1" aria-label="تقليل">−</button><span class="n">'+(q||0)+'</span><button type="button" class="plus" data-pick="'+esc(n)+'" data-dl="1" aria-label="زيادة">+</button></span></div>'}
-function pkCount(k,gi){var m=MENUS[k]||[],c=0;m.forEach(function(g,i){if(gi!==undefined&&i!==gi)return;g.i.forEach(function(x){if(pickQty(x[0]))c++})});return c}
+function pkCount(k,gi){var m=MENUS[k]||[],c=0;m.forEach(function(g,i){if(gi!==undefined&&gi>=0&&i!==gi)return;g.i.forEach(function(x){if(pickQty(x[0]))c++})});return c}
 function pkGoTxt(k){var t=pkCount(k);return t?"متابعة الطلب ("+t+" صنف)":"متابعة الطلب"}
 function pickFilter(q){q=q.trim();var box=document.getElementById("pkRes"),grid=document.getElementById("pkGrid");if(!box)return;
 if(!q){box.innerHTML="";if(grid)grid.style.display="";return}
@@ -325,20 +325,20 @@ function selHtml(k){var m=MENUS[k]||[],h="";m.forEach(function(g){g.i.forEach(fu
 return'<label>طلبك من المنيو</label>'+(h?'<div class="card pkl" style="padding:0">'+h+'</div>':'<div class="empty">لسه ما اخترتش حاجة من المنيو</div>')+'<button type="button" class="btn ghost sm" style="margin:8px 0" data-go="menu">+ إضافة أصناف من المنيو</button>'}
 function isMenuItem(n){var r=restByShop(draft&&draft.shop),m=r&&MENUS[r.k];return!!m&&m.some(function(g){return g.i.some(function(x){return x[0]===n})})}
 function catOf(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i]}
-var RESTS=[{k:"awlad",n:"أولاد كامل",sub:"مطعم ومشويات – طهطا، ش صلاح سالم",time:"من 20 إلى 30 دقيقة",logo:"awlad-logo.jpg",menu:["awlad-menu-1.jpg","awlad-menu-2.jpg","awlad-menu-3.jpg","awlad-menu-4.jpg"],shop:"مطعم أولاد كامل",phone:"01113010022"},
-{k:"zaeem",n:"الزعيم",sub:"طهطا – ميدان الوزات",time:"من 20 إلى 30 دقيقة",logo:"zaeem-logo.png",menu:["zaeem-1.jpg","zaeem-2.jpg"],shop:"مطعم الزعيم"},
-{k:"owayda",n:"عويضة الشرقاوي",sub:"كبدة ومخ وجمبري – وجبات وسندوتشات",time:"من 20 إلى 30 دقيقة",logo:"owayda-logo.jpg",menu:["owayda-1.jpg","owayda-2.jpg"],shop:"مطعم عويضة الشرقاوي"},
-{k:"saad",n:"أولاد سعد",sub:"فول وفلافل – خدمة 24 ساعة – تأسس سنة 1980",time:"من 20 إلى 30 دقيقة",logo:"saad-logo.jpg",menu:["saad-1.jpg","saad-2.jpg"],shop:"مطعم أولاد سعد",il:"صور المطعم"},
-{k:"warta",n:"ورطة",sub:"طهطا – شارع أحمد عنبر عمارة حارس",time:"من 20 إلى 30 دقيقة",logo:"warta-logo.jpg",menu:["warta-1.jpg","warta-2.jpg","warta-3.jpg"],shop:"مطعم ورطة",phone:"01029163594"},
-{k:"bilal",n:"كشري بلال",sub:"تأسس عام 1995",time:"من 20 إلى 30 دقيقة",logo:"bilal-logo.jpg",menu:["bilal-menu.jpg"],shop:"كشري بلال",phone:"01114779779"},
-{k:"kolo",n:"كلو بلبن",sub:"كلو حلو.. كلو تمام – فرع طهطا",time:"من 20 إلى 30 دقيقة",logo:"kolo-logo.jpg",menu:["kolo-1.jpg","kolo-2.jpg"],shop:"كلو بلبن",phone:"01009311558"},
-{k:"raghif",n:"ف رغيف",sub:"الطعم موضوع",time:"من 20 إلى 30 دقيقة",logo:"raghif-logo.jpg",menu:["raghif-menu.jpg"],shop:"مطعم ف رغيف"},
-{k:"hadramout",n:"حضرموت",sub:"مشويات وصواني",time:"من 20 إلى 30 دقيقة",logo:"hadramout-logo.jpg",menu:["hadramout-menu.jpg"],shop:"مطعم حضرموت"},
-{k:"sundus",n:"سندس",sub:"كشري وطواجن",time:"من 20 إلى 30 دقيقة",logo:"sundus-logo.png",menu:["sundus-1.jpg"],shop:"كشري سندس"},
-{k:"dimashqi",n:"عبد الله الدمشقي",sub:"مأكولات سورية",time:"من 20 إلى 30 دقيقة",logo:"dimashqi-logo.png",menu:["dimashqi-1.jpg"],shop:"مطعم عبد الله الدمشقي"},
-{k:"kaifak",n:"علي كيفك",sub:"طهطا – شارع المستشفى",time:"من 20 إلى 30 دقيقة",logo:"kaifak-logo.jpg",menu:["kaifak-menu.jpg"],shop:"مطعم علي كيفك",phone:"01100976601"},
-{k:"halabes",n:"جزارة حلابص",sub:"إدارة الحاج أحمد حلابص وأولاده",time:"من 20 إلى 30 دقيقة",logo:"halabes.jpg",menu:["halabes.jpg"],shop:"جزارة حلابص",phone:"01067643549",il:"صور المحل"},
-{k:"khalat",n:"الخلاط PURE",sub:"طهطا – أول شارع البنك الأهلي",time:"من 20 إلى 30 دقيقة",logo:"khalat-logo.jpg",menu:["khalat-1.jpg","khalat-2.jpg","khalat-3.jpg"],shop:"الخلاط PURE",phone:"01000063257",sup:1}];
+var RESTS=[{k:"awlad",n:"أولاد كامل",sub:"مطعم ومشويات – طهطا، ش صلاح سالم",time:"من 30 إلى 45 دقيقة",logo:"awlad-logo.jpg",menu:["awlad-menu-1.jpg","awlad-menu-2.jpg","awlad-menu-3.jpg","awlad-menu-4.jpg"],shop:"مطعم أولاد كامل",phone:"01113010022"},
+{k:"zaeem",n:"الزعيم",sub:"طهطا – ميدان الوزات",time:"من 30 إلى 45 دقيقة",logo:"zaeem-logo.png",menu:["zaeem-1.jpg","zaeem-2.jpg"],shop:"مطعم الزعيم"},
+{k:"owayda",n:"عويضة الشرقاوي",sub:"كبدة ومخ وجمبري – وجبات وسندوتشات",time:"من 30 إلى 45 دقيقة",logo:"owayda-logo.jpg",menu:["owayda-1.jpg","owayda-2.jpg"],shop:"مطعم عويضة الشرقاوي"},
+{k:"saad",n:"أولاد سعد",sub:"فول وفلافل – خدمة 24 ساعة – تأسس سنة 1980",time:"من 30 إلى 45 دقيقة",logo:"saad-logo.jpg",menu:["saad-1.jpg","saad-2.jpg"],shop:"مطعم أولاد سعد",il:"صور المطعم"},
+{k:"warta",n:"ورطة",sub:"طهطا – شارع أحمد عنبر عمارة حارس",time:"من 30 إلى 45 دقيقة",logo:"warta-logo.jpg",menu:["warta-1.jpg","warta-2.jpg","warta-3.jpg"],shop:"مطعم ورطة",phone:"01029163594"},
+{k:"bilal",n:"كشري بلال",sub:"تأسس عام 1995",time:"من 30 إلى 45 دقيقة",logo:"bilal-logo.jpg",menu:["bilal-menu.jpg"],shop:"كشري بلال",phone:"01114779779"},
+{k:"kolo",n:"كلو بلبن",sub:"كلو حلو.. كلو تمام – فرع طهطا",time:"من 30 إلى 45 دقيقة",logo:"kolo-logo.jpg",menu:["kolo-1.jpg","kolo-2.jpg"],shop:"كلو بلبن",phone:"01009311558"},
+{k:"raghif",n:"ف رغيف",sub:"الطعم موضوع",time:"من 30 إلى 45 دقيقة",logo:"raghif-logo.jpg",menu:["raghif-menu.jpg"],shop:"مطعم ف رغيف"},
+{k:"hadramout",n:"حضرموت",sub:"مشويات وصواني",time:"من 30 إلى 45 دقيقة",logo:"hadramout-logo.jpg",menu:["hadramout-menu.jpg"],shop:"مطعم حضرموت"},
+{k:"sundus",n:"سندس",sub:"كشري وطواجن",time:"من 30 إلى 45 دقيقة",logo:"sundus-logo.png",menu:["sundus-1.jpg"],shop:"كشري سندس"},
+{k:"dimashqi",n:"عبد الله الدمشقي",sub:"مأكولات سورية",time:"من 30 إلى 45 دقيقة",logo:"dimashqi-logo.png",menu:["dimashqi-1.jpg"],shop:"مطعم عبد الله الدمشقي"},
+{k:"kaifak",n:"علي كيفك",sub:"طهطا – شارع المستشفى",time:"من 30 إلى 45 دقيقة",logo:"kaifak-logo.jpg",menu:["kaifak-menu.jpg"],shop:"مطعم علي كيفك",phone:"01100976601"},
+{k:"halabes",n:"جزارة حلابص",sub:"إدارة الحاج أحمد حلابص وأولاده",time:"من 30 إلى 45 دقيقة",logo:"halabes.jpg",menu:["halabes.jpg"],shop:"جزارة حلابص",phone:"01067643549",il:"صور المحل"},
+{k:"khalat",n:"الخلاط PURE",sub:"طهطا – أول شارع البنك الأهلي",time:"من 30 إلى 45 دقيقة",logo:"khalat-logo.jpg",menu:["khalat-1.jpg","khalat-2.jpg","khalat-3.jpg"],shop:"الخلاط PURE",phone:"01000063257",sup:1}];
 function restByShop(sh){for(var i=0;i<RESTS.length;i++)if(RESTS[i].shop===sh)return RESTS[i]}
 var curRest=RESTS[0];
 function restOf(k){for(var i=0;i<RESTS.length;i++)if(RESTS[i].k===k)return RESTS[i]}
@@ -352,7 +352,7 @@ var orders=load("fo_orders",[]),draft=null,view="home",err="",lastNo=null;
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fresh(t){return{type:t,name:"",phone:"",desc:"",items:[{n:"",q:"1"}],shop:"",shopFree:"",addr:"",veh:"توكتوك",notes:"",pts:{},step:0}}
+function fresh(t){return{type:t,name:"",phone:"",desc:"",items:[{n:"",q:"1"}],shop:"",shopFree:"",addr:"",veh:"موتوسيكل",notes:"",pts:{},step:0}}
 function cairo(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};
 p.forEach(function(x){o[x.type]=x.value});return{d:o.weekday,m:(+o.hour%24)*60+ +o.minute}}
 function openInfo(){var c=cairo(),fri=c.d==="Fri",start=fri?780:600;
@@ -401,7 +401,7 @@ statusHtml(o)+installHtml()+
 '<div class="sh"><h2>خدماتنا</h2></div>'+
 '<div class="grid"><button class="svc main hi" data-go="form" data-t="delivery"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="46" r="7" fill="#14307a"/><circle cx="48" cy="46" r="7" fill="#14307a"/><circle cx="16" cy="46" r="3" fill="#fff"/><circle cx="48" cy="46" r="3" fill="#fff"/><path d="M16 46h14l6-14h8l4 14" fill="none" stroke="#c8262d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="19" width="23" height="17" rx="3" fill="#f5b800"/><path d="M5 27h23M16.5 19v17" stroke="#7a3b1d" stroke-width="2"/><path d="M44 32l-3-8h8" fill="none" stroke="#14307a" stroke-width="4" stroke-linecap="round"/></svg></span><b>توصيل طلب</b><span>نوصّل طلبك لحد باب البيت</span></button>'+
 '<button class="svc hi" data-go="form" data-t="buy"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22h40l-3 32H15z" fill="#1f4bb8"/><path d="M22 22v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#f5b800" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="38" r="8" fill="#f5b800"/><path d="M28.5 38l2.5 2.5 5-5" stroke="#14307a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>اطلب حاجة</b><span>نشتريها لك ونوصلها</span></button>'+
-'<button class="svc red hi" data-go="form" data-t="ride"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h40c4 0 8 4 8 8v14H8z" fill="#f5b800"/><path d="M8 20h40l-4-6H14z" fill="#14307a"/><rect x="14" y="24" width="14" height="10" rx="2" fill="#cfe3ff"/><rect x="32" y="24" width="14" height="10" rx="2" fill="#cfe3ff"/><circle cx="18" cy="46" r="7" fill="#c8262d"/><circle cx="46" cy="46" r="7" fill="#c8262d"/><circle cx="18" cy="46" r="3" fill="#fff"/><circle cx="46" cy="46" r="3" fill="#fff"/></svg></span><b>مشوار</b><span>توكتوك أو موتوسيكل</span></button>'+
+'<button class="svc red hi" data-go="form" data-t="ride"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h40c4 0 8 4 8 8v14H8z" fill="#f5b800"/><path d="M8 20h40l-4-6H14z" fill="#14307a"/><rect x="14" y="24" width="14" height="10" rx="2" fill="#cfe3ff"/><rect x="32" y="24" width="14" height="10" rx="2" fill="#cfe3ff"/><circle cx="18" cy="46" r="7" fill="#c8262d"/><circle cx="46" cy="46" r="7" fill="#c8262d"/><circle cx="18" cy="46" r="3" fill="#fff"/><circle cx="46" cy="46" r="3" fill="#fff"/></svg></span><b>مشوار</b><span>موتوسيكل</span></button>'+
 '<button class="svc hi" data-go="orders"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="46" rx="8" fill="#e8eefc"/><rect x="22" y="5" width="20" height="10" rx="4" fill="#1f4bb8"/><circle cx="22" cy="28" r="3" fill="#1a8d4f"/><rect x="29" y="26" width="16" height="4" rx="2" fill="#14307a"/><circle cx="22" cy="39" r="3" fill="#f5b800"/><rect x="29" y="37" width="16" height="4" rx="2" fill="#14307a"/><circle cx="22" cy="50" r="3" fill="#c8262d"/><rect x="29" y="48" width="16" height="4" rx="2" fill="#14307a"/></svg></span><b>طلباتي</b><span>'+orders.length+' طلب على هذا الجهاز</span></button></div>'+
 '<div class="sh"><h2>جميع الأماكن المتاحة في طهطا</h2><button data-go="rests">عرض الكل ←</button></div>'+
 '<div class="rgrid">'+show.map(rcard).join("")+'</div>'+
@@ -449,7 +449,7 @@ var cat=catOf(d.cat),list=cat?cat.shops:SHOPS,opts='<option value="">'+(cat?"ا�
 b=ident()+(pk?selHtml(rs.k)+'<label>صنف آخر مش في المنيو (اختياري)</label>':'<label>الأصناف</label>'+(quick?'<div class="chips">'+quick+'</div>':''))+its+'<button class="btn ghost sm" data-add>'+(pk?'إضافة صنف آخر':'إضافة صنف')+'</button>'+
 '<label>'+(cat?"نشتري من أي "+cat.n+"؟":"نشتري من فين؟")+'</label><select data-k="shop">'+opts+'</select>'+(d.shop==="_other"?'<input style="margin-top:8px" data-k="shopFree" placeholder="اكتب اسم المطعم أو المحل" value="'+esc(d.shopFree)+'">':'')+
 mapBox("from","مكان الشراء على الخريطة","b")+mapBox("to","عنوان التوصيل على الخريطة")+'<label>العنوان بالتفصيل</label><input data-k="addr" value="'+esc(d.addr)+'">'}
-if(t==="ride"){b=ident()+'<label>المركبة</label><div class="chips">'+["توكتوك","موتوسيكل"].map(function(v){return'<button class="chip'+(d.veh===v?' on':'')+'" data-veh="'+v+'">'+v+'</button>'}).join("")+'</div>'+
+if(t==="ride"){b=ident()+'<label>المركبة</label><div class="chips">'+["موتوسيكل"].map(function(v){return'<button class="chip'+(d.veh===v?' on':'')+'" data-veh="'+v+'">'+v+'</button>'}).join("")+'</div>'+
 mapBox("from","نقطة الركوب","b")+mapBox("to","نقطة الوصول")+'<label>ملاحظات</label><textarea data-k="notes" placeholder="عدد الركاب…">'+esc(d.notes)+'</textarea>'}
 return head(TITLE[t],1)+'<main>'+(err?'<div class="err">'+err+'</div>':'')+'<div class="card">'+b+'</div><button class="btn y" data-review>مراجعة الطلب</button></main>'}
 function shopName(d){return d.shop==="_other"?d.shopFree:d.shop}
@@ -512,10 +512,11 @@ if(!has)return head("منيو "+r.n,1)+'<main>'+back+hd+'<button class="btn" sty
 var tt=pkCount(r.k);
 return head("منيو "+r.n,1)+'<main>'+back+hd+'<h3 class="gh" style="margin-top:4px">اختار القسم</h3>'+
 '<input type="search" id="pkQ" class="pkq" placeholder="ابحث عن صنف…" autocomplete="off"><div id="pkRes"></div>'+
-'<div class="secg" id="pkGrid">'+m.map(function(g,gi){var c=pkCount(r.k,gi);return'<button type="button" class="secb big" data-sec="'+gi+'"><i>'+secIc(g.t)+'</i><span>'+g.t+'</span><em data-seccnt="'+gi+'" style="'+(c?'':'display:none')+'">'+c+'</em></button>'}).join("")+'</div>'+
+'<div class="secg" id="pkGrid"><button type="button" class="secb big all" data-sec="-1"><i>🍽️</i><span>جميع الأصناف</span><em data-seccnt="-1" style="'+(tt?'':'display:none')+'">'+tt+'</em></button>'+m.map(function(g,gi){var c=pkCount(r.k,gi);return'<button type="button" class="secb big" data-sec="'+gi+'"><i>'+secIc(g.t)+'</i><span>'+g.t+'</span><em data-seccnt="'+gi+'" style="'+(c?'':'display:none')+'">'+c+'</em></button>'}).join("")+'</div>'+
 '<button class="btn y" id="pkGo" style="margin:14px 0" data-cont>'+pkGoTxt(r.k)+'</button>'+imgs+'</main>'}
-function secView(){var r=curRest,m=MENUS[r.k]||[],g=m[pkSec];if(!g)return menuView();
-return head(g.t,0)+'<main><button class="btn ghost sm" style="margin-bottom:10px" data-go="menu">→ أقسام منيو '+r.n+'</button><div class="card pkl" style="padding:0;overflow:hidden">'+g.i.map(pickRow).join("")+'</div>'+
+function secView(){var r=curRest,m=MENUS[r.k]||[],all=pkSec<0,g=m[pkSec];if(!all&&!g)return menuView();
+var body=all?m.map(function(s){return'<h3 class="gh" style="margin:14px 0 8px">'+secIc(s.t)+' '+s.t+'</h3><div class="card pkl" style="padding:0;overflow:hidden">'+s.i.map(pickRow).join("")+'</div>'}).join(""):'<div class="card pkl" style="padding:0;overflow:hidden">'+g.i.map(pickRow).join("")+'</div>';
+return head(all?"جميع الأصناف":g.t,0)+'<main><button class="btn ghost sm" style="margin-bottom:10px" data-go="menu">→ أقسام منيو '+r.n+'</button>'+body+
 '<button class="btn y" id="pkGo" style="margin:14px 0 6px" data-cont>'+pkGoTxt(r.k)+'</button><button class="btn ghost" style="margin-bottom:14px" data-go="menu">+ أقسام أخرى</button></main>'}
 function openLight(src,ph){var d=document.createElement("div");d.className=ph?"lb ph":"lb";d.innerHTML='<button class="lbx" aria-label="إغلاق">×</button><div class="lbs"><img src="'+src+'" alt=""></div>';d.onclick=function(e){if(e.target.className==="lbx"||e.target===d)d.remove()};document.body.appendChild(d)}
 function ordersView(){var l=orders.slice().reverse().map(function(o){var s=STAT[o.type];
