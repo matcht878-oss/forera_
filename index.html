@@ -539,7 +539,7 @@ render();setInterval(function(){var e=document.getElementById("st");if(view==="h
 (function(){try{var t=new URLSearchParams(location.search).get("s");if(t&&/^(delivery|buy|ride)$/.test(t)&&typeof go==="function")go("form",t)}catch(e){}})();
 </script>
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=40").then(function(r){r.update()}).catch(function(){});var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}})})}
 </script>
 <script>
 /* فتح واتساب مباشرة داخل التطبيق على أندرويد بدون ما يظهر كروم */
