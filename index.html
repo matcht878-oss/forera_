@@ -469,7 +469,7 @@ function shopView(){var p=curShop;return head(p.n,1)+'<main>'+(p.cat==="super"?'
 '<button class="btn" style="margin-bottom:6px" data-oshop>اطلب من '+p.n+'</button>'+
 '<p class="maphint">اضغط على أي صورة لتكبيرها</p>'+
 p.secs.map(function(x){return'<h3 class="gh">'+x.ic+' '+x.t+'</h3><img class="gimg" src="'+x.img+'" alt="'+x.t+' – '+p.n+'" loading="lazy">'}).join("")+
-(p.phone?'<div class="grid" style="margin:16px 0 6px"><a class="btn ghost" href="tel:'+p.phone+'">اتصال بالمحل</a><a class="btn ghost" href="https://wa.me/2'+p.phone+'" target="_blank" rel="noopener">واتساب</a></div>':'')+
+
 '<button class="btn y" style="margin:6px 0 14px" data-oshop>اطلب من '+p.n+'</button></main>'}
 function perfsView(){return head("اكسسوارات وعطور",1)+'<main>'+PERFS.map(function(k){var p=PAGES[k];return'<button class="rest" data-shop="'+k+'"><span class="rlogo"><img class="shthumb" src="'+p.logo+'" alt="'+p.n+'"></span><span class="rinfo"><b>'+p.n+'</b><span>'+p.sub+'</span><span class="rcta">عرض الصور والطلب ←</span></span></button>'}).join("")+'</main>'}
 function roastsView(){return head("محمصات وبن",1)+'<main>'+ROASTS.map(function(k){var p=PAGES[k];return'<button class="rest" data-shop="'+k+'"><span class="rlogo"><img class="shthumb" src="'+p.logo+'" alt="'+p.n+'"></span><span class="rinfo"><b>'+p.n+'</b><span>'+p.sub+'</span><span class="rcta">عرض صور المحل والطلب ←</span></span></button>'}).join("")+'</main>'}
@@ -545,7 +545,16 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 /* فتح واتساب مباشرة داخل التطبيق على أندرويد بدون ما يظهر كروم */
 function waNative(u){var m=/^https:\/\/wa\.me\/(\d+)(?:\?text=(.*))?$/.exec(u);if(!m||!/Android/i.test(navigator.userAgent))return u;return"whatsapp://send?phone="+m[1]+(m[2]?"&text="+m[2]:"")}
 function openWa(u){location.href=waNative(u)}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;var n=waNative(a.getAttribute("href"));if(n!==a.getAttribute("href")){e.preventDefault();location.href=n}},true);
+function draftWa(){var d=draft;if(!d||!d.items||!d.type)return"";var L=[];
+if(d.type==="buy"){var t=itemsTxt(d);if(!t)return"";if(d.shop)L.push("الشراء من: "+shopName(d));L.push("الأصناف:\n"+t)}
+else if(d.type==="delivery"){if(!(d.desc||"").trim())return"";L.push("الطلب: "+d.desc)}
+else if(d.type==="ride"){var p=d.pts||{};if(!p.from&&!p.to)return"";L.push("المركبة: "+(d.veh||""));if(p.from)L.push("نقطة الركوب: "+gl(p.from));if(p.to)L.push("نقطة الوصول: "+gl(p.to))}
+else return"";
+if((d.name||"").trim())L.push("الاسم: "+d.name);if((d.phone||"").trim())L.push("الموبايل: "+d.phone);if((d.addr||"").trim())L.push("العنوان: "+d.addr);if((d.notes||"").trim())L.push("ملاحظات: "+d.notes);
+return L.join("\n")}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;
+if(a.classList.contains("wa")){if(a.getAttribute("data-o")===null)a.setAttribute("data-o",a.getAttribute("href"));var mm=/^(https:\/\/wa\.me\/\d+)(?:\?text=(.*))?$/.exec(a.getAttribute("data-o"));if(mm){var x="";try{x=draftWa()}catch(er){}var g=mm[2]?decodeURIComponent(mm[2]):"";a.setAttribute("href",x?mm[1]+"?text="+encodeURIComponent(g+"\n\n"+x):a.getAttribute("data-o"))}}
+var n=waNative(a.getAttribute("href"));if(n!==a.getAttribute("href")){e.preventDefault();location.href=n}},true);
 </script>
 </body>
 </html>

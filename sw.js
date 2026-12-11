@@ -1,4 +1,4 @@
-const CACHE = "forera-v40";
+const CACHE = "forera-v42";
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./favicon-v2.ico", "./forera-logo.png", "./forera-logo-t.png", "./forera-banner.png", "./eshraq-logo.png", "./zaeem-logo.png", "./sundus-logo.png", "./dimashqi-logo.png",
   "./icon-v2-192.png", "./icon-v2-512.png", "./maskable-v2-512.png", "./apple-touch-icon-v2.png"];
 
