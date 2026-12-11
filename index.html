@@ -522,7 +522,7 @@ navigator.geolocation.getCurrentPosition(function(p){draft.pts[D.loc]={lat:p.coo
 if(D.review!==undefined){err=validate();if(!err)draft.step=1;window.scrollTo(0,0);render();return}
 if(D.edit!==undefined){draft.step=0;render();return}
 if(D.confirm!==undefined){var d=draft,no=String(1000+orders.length+1);
-orders.push({no:no,type:d.type,name:d.name,phone:d.phone,at:Date.now(),st:0,data:d});save("fo_orders",orders);lastNo=no;draft=null;try{window.open("https://wa.me/2"+PHONES[0]+"?text="+encodeURIComponent(waMsg(orders[orders.length-1])),"_blank")}catch(e){}go("done");return}
+orders.push({no:no,type:d.type,name:d.name,phone:d.phone,at:Date.now(),st:0,data:d});save("fo_orders",orders);lastNo=no;draft=null;try{openWa("https://wa.me/2"+PHONES[0]+"?text="+encodeURIComponent(waMsg(orders[orders.length-1])))}catch(e){}go("done");return}
 if(D.adv){var o=orders.find(function(x){return x.no===D.adv});if(o&&o.st<STAT[o.type].length-1)o.st++;save("fo_orders",orders);render();return}
 if(D.join!==undefined){var v=["s1","s2","s3"].map(function(i){return document.getElementById(i).value.trim()});
 if(!v[0]||!v[1]||!/^01\d{9}$/.test(v[2])){err="اكتب اسم المحل واسم المسؤول ورقم موبايل صحيح (01 + 11 رقم)";render();return}
@@ -537,6 +537,12 @@ render();setInterval(function(){var e=document.getElementById("st");if(view==="h
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+<script>
+/* فتح واتساب مباشرة داخل التطبيق على أندرويد بدون ما يظهر كروم */
+function waNative(u){var m=/^https:\/\/wa\.me\/(\d+)(?:\?text=(.*))?$/.exec(u);if(!m||!/Android/i.test(navigator.userAgent))return u;return"whatsapp://send?phone="+m[1]+(m[2]?"&text="+m[2]:"")}
+function openWa(u){location.href=waNative(u)}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;var n=waNative(a.getAttribute("href"));if(n!==a.getAttribute("href")){e.preventDefault();location.href=n}},true);
 </script>
 </body>
 </html>
