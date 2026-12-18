@@ -7,7 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "display_override": [
-    "standalone"
+    "standalone",
+    "minimal-ui"
   ],
   "orientation": "portrait",
   "background_color": "#000000",
@@ -22,37 +23,37 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icon-v2-144.png",
+      "src": "icon-144.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-v2-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-v2-256.png",
+      "src": "icon-256.png",
       "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-v2-384.png",
+      "src": "icon-384.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-v2-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "maskable-v2-512.png",
+      "src": "maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -95,7 +96,7 @@
       "url": "./index.html?s=delivery&source=shortcut",
       "icons": [
         {
-          "src": "icon-v2-192.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -108,7 +109,7 @@
       "url": "./index.html?s=buy&source=shortcut",
       "icons": [
         {
-          "src": "icon-v2-192.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -121,7 +122,7 @@
       "url": "./index.html?s=ride&source=shortcut",
       "icons": [
         {
-          "src": "icon-v2-192.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -134,5 +135,8 @@
       "auto"
     ]
   },
-  "handle_links": "preferred"
+  "handle_links": "preferred",
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
 }

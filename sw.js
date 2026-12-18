@@ -1,6 +1,6 @@
-const CACHE = "forera-v42";
-const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./favicon-v2.ico", "./forera-logo.png", "./forera-logo-t.png", "./forera-banner.png", "./eshraq-logo.png", "./zaeem-logo.png", "./sundus-logo.png", "./dimashqi-logo.png",
-  "./icon-v2-192.png", "./icon-v2-512.png", "./maskable-v2-512.png", "./apple-touch-icon-v2.png"];
+const CACHE = "forera-v40";
+const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./favicon.ico", "./forera-logo.png", "./forera-logo-t.png", "./forera-banner.png", "./eshraq-logo.png", "./zaeem-logo.png", "./sundus-logo.png", "./dimashqi-logo.png",
+  "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith((async () => {
       try {
-        const r = await fetch(req.url, { cache: "reload" });
+        const r = (await e.preloadResponse) || (await fetch(req));
         const c = await caches.open(CACHE); c.put("./index.html", r.clone());
         return r;
       } catch (_) {
@@ -44,7 +44,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || "فوريرا", {
-    body: d.body || "", icon: "icon-v2-192.png", badge: "icon-v2-192.png", dir: "rtl", lang: "ar", data: { url: d.url || "./" }
+    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", dir: "rtl", lang: "ar", data: { url: d.url || "./" }
   }));
 });
 self.addEventListener("notificationclick", e => {
